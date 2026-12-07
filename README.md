@@ -1,75 +1,63 @@
-# Jalali Calendar Components Registry
+# shadcn/ui Jalali Calendar Registry
 
-A custom registry for Jalali (Persian) calendar components using shadcn/ui. This registry provides three main components:
+A collection of reusable Persian/Jalali calendar components for projects using [shadcn/ui](https://ui.shadcn.com).
 
-- **JalaliCalendar**: A Persian/Jalali calendar component based on react-day-picker
-- **JalaliDatePicker**: A Persian/Jalali date picker component with popover
-- **JalaliDatePickerWithRange**: A Persian/Jalali date range picker component with popover
+## Components
 
-## Important Dependency Note
+- **JalaliCalendar** — a Jalali calendar built on [React Day Picker](https://daypicker.dev/)
+- **JalaliDatePicker** — a date picker with a popover
+- **JalaliDatePickerWithRange** — a date-range picker with a popover
 
-This registry requires the latest version of `react-day-picker`. Please ensure you have the latest version installed:
+## Live demo
 
-```bash
-# Using npm
-npm install react-day-picker@latest date-fns-jalali
+Explore the components and registry at [calendar.jbrave.ir](https://calendar.jbrave.ir).
 
-# Using yarn
-yarn add react-day-picker@latest date-fns-jalali
+## Installation
 
-# Using pnpm
-pnpm add react-day-picker@latest date-fns-jalali
+The registry is published at:
+
+```text
+https://calendar.jbrave.ir/r/<component-name>.json
 ```
 
-## Getting Started
-
-This is a custom registry using Next.js and shadcn/ui.
-
-- The registry uses a `registry.json` file to define components and their files.
-- The `shadcn build` command is used to build the registry.
-- The registry items are served as static files under `public/r/[name].json`.
-- Every registry item is compatible with the `shadcn` CLI.
-
-## Usage
-
-You can install these components using the shadcn CLI:
+Install the components with the current shadcn CLI:
 
 ```bash
-# Install jalali-calendar component
-npx shadcn-ui@latest add https://github.com/javadshoja/shadcn-jalali-calender/r/jalali-calendar.json
-
-# Install jalali-date-picker component
-npx shadcn-ui@latest add https://github.com/javadshoja/shadcn-jalali-calender/r/jalali-date-picker.json
-
-# Install jalali-date-picker-with-range component
-npx shadcn-ui@latest add https://github.com/javadshoja/shadcn-jalali-calender/r/jalali-date-picker-with-range.json
+npx shadcn@latest add https://calendar.jbrave.ir/r/jalali-calendar.json
+npx shadcn@latest add https://calendar.jbrave.ir/r/jalali-date-picker.json
+npx shadcn@latest add https://calendar.jbrave.ir/r/jalali-date-picker-with-range.json
 ```
 
-## Component Dependencies
+The date-picker components also use the Jalali calendar component and shadcn/ui's Button and Popover components. The registry declares the required dependencies.
 
-These components depend on the following:
+## Dependencies
 
-1. `react-day-picker` (latest version)
-2. `date-fns-jalali`
-3. shadcn/ui button component
-4. shadcn/ui popover component (for date pickers)
+The components use:
 
-## Documentation
+- `react-day-picker`
+- `date-fns-jalali`
+- shadcn/ui Button
+- shadcn/ui Popover (for the date-picker components)
 
-Visit the [shadcn documentation](https://ui.shadcn.com/docs/registry) to view the full documentation on creating and using registries.
+## Development
 
-## Contributers
-<a href="https://github.com/javadshoja/shadcn-jalali-calendar/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=javadshoja/shadcn-jalali-calendar" />
-</a>
+This repository contains the registry source and its Next.js demo application.
 
-Made with [contrib.rocks](https://contrib.rocks).
+```bash
+pnpm install
+pnpm dev
+```
 
-### Intrested in contributing?
-Contributions are welcome! Please feel free to submit a Pull Request.
+To build the registry:
 
+```bash
+pnpm registry:build
+```
 
+## Contributing
+
+Issues and pull requests are welcome. Please describe the problem or proposed change clearly.
 
 ## License
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+MIT — see [LICENSE](./LICENSE).
